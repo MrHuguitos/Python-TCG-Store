@@ -1,6 +1,6 @@
 import mysql.connector
-from TCG_Store.controllers.helpers import exibir_erro_bd, ler_data, ler_float, ler_int
-from TCG_Store.models.edicaoModel import (aplicar_reajuste, buscar_edicao, cadastrar_edicao, listar_edicoes)
+from controllers.helpers import exibir_erro_bd, ler_data, ler_float, ler_int
+from models.edicaoModel import (aplicar_reajuste, buscar_edicao, cadastrar_edicao, listar_edicoes)
 
 def edicao_controller() -> None:
     nome = input("Nome da Edição: ").strip()
@@ -21,7 +21,7 @@ def edicao_controller() -> None:
     except mysql.connector.Error as err:
         exibir_erro_bd(err, "cadastrar edição")
 
-def listar_edicoes_controller() -> None:
+def listar_edicoes_controller() -> bool:
     try:
         edicoes = listar_edicoes()
     except mysql.connector.Error as err:
@@ -30,7 +30,7 @@ def listar_edicoes_controller() -> None:
 
     if not edicoes:
         print(">>> Nenhuma edição cadastrada.\n")
-        return
+        return False
 
     print("ID  | Lançamento | Nome")
     print("-" * 55)
@@ -39,6 +39,8 @@ def listar_edicoes_controller() -> None:
         print(f"{ed['id']:<3} | {ed['dt_lancamento']} | {ed['nome']}")
     
     print("-" * 55)
+    print()
+    return True
 
 def edicao_reajuste() -> None:
     if not listar_edicoes_controller():

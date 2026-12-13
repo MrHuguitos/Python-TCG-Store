@@ -1,5 +1,5 @@
 from datetime import date
-from TCG_Store.dbconfig import get_cursor
+from dbconfig import get_cursor
 
 def buscar_dados(dt_inicio: date, dt_fim: date) -> list[dict]:
     with get_cursor() as cursor:

@@ -1,8 +1,8 @@
-from TCG_Store.controllers.categoriaController import categoria_controller, listar_categorias_controller
-from TCG_Store.controllers.produtoController import atualizar_produto_controller, buscar_produtos_raridade_controller,listar_produtos_controller, produto_controller
-from TCG_Store.controllers.edicaoController import edicao_controller, edicao_reajuste, listar_edicoes_controller
-from TCG_Store.controllers.relatorioController import exibir_relatorio
-from TCG_Store.controllers.helpers import ler_int
+from controllers.categoriaController import categoria_controller, listar_categorias_controller
+from controllers.produtoController import atualizar_produto_controller, buscar_produtos_raridade_controller,listar_produtos_controller, produto_controller
+from controllers.edicaoController import edicao_controller, edicao_reajuste, listar_edicoes_controller
+from controllers.relatorioController import exibir_relatorio
+from controllers.helpers import ler_int
 
 def _menu_produtos() -> None:
     print("----------- Produtos -----------")

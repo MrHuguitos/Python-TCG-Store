@@ -1,4 +1,4 @@
-from TCG_Store.dbconfig import get_cursor
+from dbconfig import get_cursor
 
 def cadastrar_produto(
     nome: str, 

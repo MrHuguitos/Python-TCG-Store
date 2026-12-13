@@ -1,6 +1,6 @@
 import mysql.connector
-from TCG_Store.controllers.helpers import exibir_erro_bd
-from TCG_Store.models.categoriaModel import cadastrar_categoria, listar_categorias
+from controllers.helpers import exibir_erro_bd
+from models.categoriaModel import cadastrar_categoria, listar_categorias
 
 def categoria_controller() -> None:
     nome = input("Nome da Categoria: ").strip()
@@ -33,3 +33,4 @@ def listar_categorias_controller() -> None:
         print(f"{cat['id']:<3} | {cat['nome']}")
     
     print("-" * 35)
+    print()

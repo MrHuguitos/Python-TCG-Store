@@ -1,4 +1,4 @@
-from TCG_Store.dbconfig import get_cursor
+from dbconfig import get_cursor
 from datetime import date
 
 def cadastrar_pedido(pedido_id: str, cliente_cpf: str, itens: list[dict]) -> None:
@@ -41,7 +41,7 @@ def listar_pedidos(cpf_cliente: str, status: str | None = None) -> list[dict]:
         valores.append(status)
 
     with get_cursor() as cursor:
-        cursor.execute(f"SELECT id, dt_pedido AS data, status, sumOrderById(id) AS total FROM pedidos INNER JOIN clientes ON clientes.id = pedidos.id_cliente WHERE {' AND '.join(campos)}", tuple(valores))
+        cursor.execute(f"SELECT pedidos.id, pedidos.dt_pedido AS data, pedidos.status, sumOrderById(pedidos.id) AS total FROM pedidos INNER JOIN clientes ON clientes.id = pedidos.id_cliente WHERE {' AND '.join(campos)}", tuple(valores))
         
         return cursor.fetchall()
 

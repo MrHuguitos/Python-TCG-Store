@@ -1,14 +1,14 @@
-from TCG_Store.controllers.helpers import hash_cpf, ler_int, exibir_erro_bd
-from TCG_Store.models.pedidoModel import buscar_pedido, cadastrar_pedido, listar_pedidos, atualizar_pedido
-from TCG_Store.models.clienteModel import buscar_cliente
+from controllers.helpers import hash_cpf, ler_int, exibir_erro_bd
+from models.pedidoModel import buscar_pedido, cadastrar_pedido, listar_pedidos, atualizar_pedido
+from models.clienteModel import buscar_cliente
 import mysql
 import uuid
 
 def pedido_controller() -> None:
     cpf = input("CPF do cliente (apenas números): ").strip()
-    cpf_limpo = "".join(filter(str.isdigit, cpf))
+    cpf = "".join(filter(str.isdigit, cpf))
 
-    if len(cpf_limpo) != 11:
+    if len(cpf) != 11:
         print(">>> CPF inválido. Deve conter exatamente 11 dígitos.\n")
         return
 
@@ -45,7 +45,7 @@ def pedido_controller() -> None:
         return
 
     pedido_id = f"PED-{uuid.uuid4().hex[:8].upper()}"
-    cpf_hash = hash_cpf(cpf_limpo)
+    cpf_hash = hash_cpf(cpf)
 
     try:
         cadastrar_pedido(pedido_id, cpf_hash, itens)
@@ -82,11 +82,12 @@ def listar_pedidos_controller(status: str | None = None) -> None:
         print(f"{pdd['id']:<3} | {pdd['data']} | {pdd['status']} | {pdd['total']}")
     
     print("-" * 70)
+    print()
 
 def pagar_pedido_controller() -> None:
     listar_pedidos_controller('Pendente')
 
-    id_pedido = input("ID do pedido: ").split()
+    id_pedido = input("ID do pedido: ").strip()
 
     try:
         if not buscar_pedido(id_pedido):
@@ -94,5 +95,6 @@ def pagar_pedido_controller() -> None:
             return
 
         print(">>> Compra paga" if atualizar_pedido(id_pedido) else ">>> Pedido não foi atualizado")
+        print()
     except mysql.connector.Error as err:
         print(f">>> Erro no banco de dados: {err}\n")

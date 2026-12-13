@@ -1,5 +1,5 @@
 from datetime import date
-from TCG_Store.dbconfig import get_cursor
+from dbconfig import get_cursor
 
 def cadastrar_edicao(nome: str, dt_lancamento: date) -> None:
     with get_cursor(commit=True) as cursor:

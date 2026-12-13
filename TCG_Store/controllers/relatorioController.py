@@ -1,7 +1,6 @@
 import mysql.connector
-from TCG_Store.controllers.helpers import exibir_erro_bd, ler_data
-from TCG_Store.models.relatorioModel import buscar_dados
-
+from controllers.helpers import exibir_erro_bd, ler_data
+from models.relatorioModel import buscar_dados
 
 def exibir_relatorio() -> None:
     dt_inicio = ler_data("Data de início da busca (DD/MM/AAAA): ")
@@ -37,3 +36,4 @@ def exibir_relatorio() -> None:
         print(f"{linha['categoria']} | R$ {linha['total_gasto']:.2f} | {linha['total_vendidos']} | R$ {linha['media_valor']:.2f}")
     
     print("-" * 65)
+    print()

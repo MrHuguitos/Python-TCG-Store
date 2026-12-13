@@ -1,6 +1,6 @@
-from TCG_Store.controllers.pedidoController import listar_pedidos_controller, pagar_pedido_controller
-from TCG_Store.controllers.clienteController import cliente_controller
-from TCG_Store.controllers.helpers import ler_int
+from controllers.pedidoController import pedido_controller, listar_pedidos_controller, pagar_pedido_controller
+from controllers.clienteController import cliente_controller
+from controllers.helpers import ler_int
 
 def _menu_clientes() -> None:
     print("----------- Clientes -----------")
@@ -24,7 +24,7 @@ def _menu_pedidos() -> None:
 
     opcao = ler_int("? ")
     if opcao == 1:
-        print()
+        pedido_controller()
     elif opcao == 2:
         listar_pedidos_controller()
     elif opcao == 3:

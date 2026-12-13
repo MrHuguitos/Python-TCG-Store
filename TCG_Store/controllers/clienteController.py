@@ -1,5 +1,5 @@
-from TCG_Store.models.clienteModel import cadastrar_cliente, buscar_cliente
-from TCG_Store.controllers.helpers import ler_data, hash_cpf, exibir_erro_bd
+from models.clienteModel import cadastrar_cliente, buscar_cliente
+from controllers.helpers import ler_data, hash_cpf, exibir_erro_bd
 from argon2 import PasswordHasher
 import getpass
 import mysql
